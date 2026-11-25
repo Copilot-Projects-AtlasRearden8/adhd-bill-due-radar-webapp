@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Due Day — Bill &amp; Renewal Calendar</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Due Day home">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span>Due Day</span>
+      </a>
+      <p class="header-note">A calmer view of what’s coming up.</p>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">YOUR LOCAL BILL &amp; RENEWAL PLANNER</p>
+          <h1 id="page-title">Keep the dates in view.<br><span>Leave the stress behind.</span></h1>
+          <p class="intro-copy">A simple calendar for bills and renewals. Your entries stay in this browser — no account, no network, no fuss.</p>
+        </div>
+        <div class="summary" aria-label="Overview">
+          <div class="summary-item"><strong id="open-count">0</strong><span>to keep an eye on</span></div>
+          <div class="summary-item"><strong id="soon-count">0</strong><span>due in the next 7 days</span></div>
+        </div>
+      </section>
+
+      <div id="storage-notice" class="notice notice-warning" role="status" hidden></div>
+
+      <section class="workspace" aria-label="Bill and renewal planner">
+        <div class="calendar-panel panel">
+          <div class="panel-heading calendar-heading">
+            <div>
+              <p class="eyebrow">YOUR CALENDAR</p>
+              <h2 id="month-label" aria-live="polite"></h2>
+            </div>
+            <div class="month-controls" aria-label="Calendar navigation">
+              <button class="icon-button" id="previous-month" type="button" aria-label="Previous month">‹</button>
+              <button class="today-button" id="go-today" type="button">Today</button>
+              <button class="icon-button" id="next-month" type="button" aria-label="Next month">›</button>
+            </div>
+          </div>
+          <div class="calendar-grid" role="grid" aria-labelledby="month-label">
+            <div class="weekday-row" role="row">
+              <div class="weekday" role="columnheader">Mon</div>
+              <div class="weekday" role="columnheader">Tue</div>
+              <div class="weekday" role="columnheader">Wed</div>
+              <div class="weekday" role="columnheader">Thu</div>
+              <div class="weekday" role="columnheader">Fri</div>
+              <div class="weekday" role="columnheader">Sat</div>
+              <div class="weekday" role="columnheader">Sun</div>
+            </div>
+            <div id="calendar-days" class="calendar-days" role="rowgroup"></div>
+          </div>
+          <div class="legend" aria-label="Due date urgency">
+            <span class="legend-label">Urgency:</span>
+            <span class="urgency-chip overdue">Overdue</span>
+            <span class="urgency-chip today">Today</span>
+            <span class="urgency-chip soon">1–7 days</span>
+            <span class="urgency-chip later">Later</span>
+          </div>
+        </div>
+
+        <aside class="side-column">
+          <section class="panel add-panel" aria-labelledby="add-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">MAKE A NOTE</p>
+                <h2 id="add-title">Add a date</h2>
+              </div>
+            </div>
+            <form id="entry-form">
+              <label for="entry-title">Name</label>
+              <input id="entry-title" name="title" type="text" maxlength="120" placeholder="e.g. Internet bill" required>
+
+              <div class="form-row">
+                <div>
+                  <label for="entry-kind">This is a</label>
+                  <select id="entry-kind" name="kind">
+                    <option value="bill">Bill</option>
+                    <option value="renewal">Renewal</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="entry-date">Due date</label>
+                  <input id="entry-date" name="dueDate" type="date" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div>
+                  <label for="entry-amount">Amount <span class="optional">(optional)</span></label>
+                  <div class="amount-wrap"><span aria-hidden="true">$</span><input id="entry-amount" name="amount" type="number" min="0" step="0.01" placeholder="0.00"></div>
+                </div>
+                <div>
+                  <label for="entry-recurrence">Repeats</label>
+                  <select id="entry-recurrence" name="recurrence">
+                    <option value="none">Doesn’t repeat</option>
+                    <option value="monthly">Monthly</option>
+                    <option value="yearly">Yearly</option>
+                  </select>
+                </div>
+              </div>
+              <button class="primary-button" type="submit">Add to calendar <span aria-hidden="true">→</span></button>
+            </form>
+            <div class="data-actions">
+              <button id="export-data" class="text-button" type="button">Export backup</button>
+              <span aria-hidden="true">·</span>
+              <button id="import-trigger" class="text-button" type="button">Import backup</button>
+              <input id="import-file" type="file" accept="application/json,.json" hidden>
+            </div>
+          </section>
+
+          <section class="panel selected-panel" aria-labelledby="selected-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">ON THIS DAY</p>
+                <h2 id="selected-title" aria-live="polite">Upcoming</h2>
+              </div>
+            </div>
+            <div id="entry-list" class="entry-list"></div>
+          </section>
+        </aside>
+      </section>
+      <p class="privacy-note"><span aria-hidden="true">◈</span> Your calendar is saved on this device only. Export a backup if you want to move it to another browser.</p>
+    </main>
+    <div id="live-message" class="sr-only" role="status" aria-live="polite"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
